@@ -43,7 +43,7 @@ public class Timetable {
         return sessionsAtTime;
     }
 
-    public List<Map.Entry<Coach, Integer>> getCountByCoaches() {
+    public List<CountByCoach> getCountByCoaches() {
         Map<Coach, Integer> coachCounts = new HashMap<>();
         for (TreeMap<TimeOfDay, List<TrainingSession>> dailySchedule : timetable.values()) {
             for (List<TrainingSession> sessionsAtTime : dailySchedule.values()) {
@@ -53,8 +53,12 @@ public class Timetable {
                 }
             }
         }
-        List<Map.Entry<Coach, Integer>> sortedCoachCounts = new ArrayList<>(coachCounts.entrySet());
-        sortedCoachCounts.sort(new CoachCountComparator());
+        List<CountByCoach> sortedCoachCounts = new ArrayList<>();
+        for (Map.Entry<Coach, Integer> entry: coachCounts.entrySet()) {
+            CountByCoach countByCoach = new CountByCoach(entry.getKey(), entry.getValue());
+            sortedCoachCounts.add(countByCoach);
+        }
+        sortedCoachCounts.sort(Comparator.reverseOrder());
         return sortedCoachCounts;
     }
 }

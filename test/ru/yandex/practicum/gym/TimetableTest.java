@@ -165,11 +165,11 @@ public class TimetableTest {
                 new TrainingSession(group, coach2,
                         DayOfWeek.FRIDAY, new TimeOfDay(15, 0)));
 
-        List<Map.Entry<Coach, Integer>> result = timetable.getCountByCoaches();
+        List<CountByCoach> result = timetable.getCountByCoaches();
 
         Assertions.assertEquals(1, result.size());
-        Assertions.assertEquals(coach1, result.get(0).getKey());
-        Assertions.assertEquals(2, result.get(0).getValue().intValue());
+        Assertions.assertEquals(coach1, result.get(0).getCoach());
+        Assertions.assertEquals(2, result.get(0).getCount());
     }
 
     @Test
@@ -202,21 +202,21 @@ public class TimetableTest {
         timetable.addNewTrainingSession(
                 new TrainingSession(group, coach4, DayOfWeek.SUNDAY, time));
 
-        List<Map.Entry<Coach, Integer>> result = timetable.getCountByCoaches();
+        List<CountByCoach> result = timetable.getCountByCoaches();
 
         Assertions.assertEquals(4, result.size());
 
-        Assertions.assertEquals(coach1, result.get(0).getKey());
-        Assertions.assertEquals(3, result.get(0).getValue().intValue());
+        Assertions.assertEquals(coach1, result.get(0).getCoach());
+        Assertions.assertEquals(3, result.get(0).getCount());
 
-        Assertions.assertEquals(coach2, result.get(1).getKey());
-        Assertions.assertEquals(2, result.get(1).getValue().intValue());
+        Assertions.assertEquals(coach2, result.get(1).getCoach());
+        Assertions.assertEquals(2, result.get(1).getCount());
 
-        Assertions.assertEquals(1, result.get(2).getValue().intValue());
-        Assertions.assertEquals(1, result.get(3).getValue().intValue());
+        Assertions.assertEquals(1, result.get(2).getCount());
+        Assertions.assertEquals(1, result.get(3).getCount());
 
         Assertions.assertEquals(
                 Set.of(coach3, coach4),
-                Set.of(result.get(2).getKey(), result.get(3).getKey()));
+                Set.of(result.get(2).getCoach(), result.get(3).getCoach()));
     }
 }
